@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M.U.S.E. – hudební AI, která zpívá česky</title>
+<meta name="description" content="M.U.S.E. složí píseň, napíše český text a nazpívá ho. AI zpěvák, předělání stylu (remix), laboratoř nástrojů. Zdarma, offline, pro Windows.">
+<link rel="icon" href="muse.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#01060d;--bg2:#06121f;--ink:#e6f6ff;--mut:#8fb3c7;--cy:#2ee6ff;--mg:#ff2ea6;--ok:#3dffa2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 Rajdhani,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cy)}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+header .w{display:flex;align-items:center;gap:12px;height:68px}
+header img{width:34px;height:34px}
+header b{font:900 20px Orbitron,sans-serif;letter-spacing:.06em}
+header span{margin-left:auto;color:var(--mut);font-size:15px}
+.hero{background:radial-gradient(1200px 500px at 75% 40%,rgba(255,46,166,.18),transparent 60%),radial-gradient(900px 500px at 10% 80%,rgba(46,230,255,.16),transparent 60%),var(--bg)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:40px;padding-bottom:56px}
+h1{font:900 clamp(32px,5vw,52px)/1.05 Orbitron,sans-serif;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--cy)}
+.lead{font-size:21px;color:#cfe9f7;max-width:34em;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button,.b{font:700 18px Rajdhani,sans-serif;letter-spacing:.04em;border-radius:10px;min-height:52px;padding:0 24px;cursor:pointer;border:2px solid var(--cy);display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.pri{background:var(--cy);color:#00141c}
+.pri:hover{background:#7ff0ff}
+.sec{background:transparent;color:var(--cy)}
+.sec:hover{background:rgba(46,230,255,.1)}
+button:focus-visible,.b:focus-visible{outline:3px solid var(--mg);outline-offset:3px}
+#st{min-height:28px;margin-top:14px;color:var(--ok);font-weight:600}
+.meta{margin-top:10px;color:var(--mut);font-size:15px}
+.eq{display:flex;align-items:flex-end;gap:2.2%;height:min(380px,60vw);padding:26px;border-radius:22px;background:linear-gradient(160deg,#0a1a2b,#050b14);border:1px solid #12304a;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 60px rgba(46,230,255,.06)}
+.eq i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(to top,var(--cy),var(--mg));opacity:.9;animation:p 1.6s ease-in-out infinite alternate}
+@keyframes p{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.eq i{transform-origin:bottom}
+@media (prefers-reduced-motion:reduce){.eq i{animation:none}}
+.how{background:var(--bg2);border-top:1px solid #0e2538;border-bottom:1px solid #0e2538}
+.how .w{padding-top:44px;padding-bottom:44px}
+h2{font:700 clamp(24px,3vw,32px)/1.15 Orbitron,sans-serif;margin:0 0 22px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps div{background:#081a2a;border:1px solid #143650;border-radius:14px;padding:20px 20px 18px}
+.steps b{display:block;font-size:20px;margin-bottom:6px}
+.steps b::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--mg);color:#fff;font:900 15px Orbitron,sans-serif;margin-right:10px}
+.steps p{margin:0;color:#c3dceb}
+#after{outline:2px solid var(--mg);outline-offset:6px;border-radius:16px}
+.feat .w{padding-top:48px;padding-bottom:48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 34px}
+.grid h3{font:700 21px Rajdhani,sans-serif;margin:0 0 4px;color:var(--cy)}
+.grid p{margin:0;color:#c3dceb}
+.req{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:34px}
+.req div{border-left:3px solid var(--cy);padding:4px 14px}
+.req b{display:block;font-size:22px}
+.req span{color:var(--mut);font-size:15px}
+footer{border-top:1px solid #0e2538;color:var(--mut);font-size:15px}
+footer .w{padding-top:26px;padding-bottom:34px}
+@media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}.eq{height:200px;order:-1}.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="muse.png" alt=""><b>M.U.S.E.</b><span>Music Understanding &amp; Synthesis Engine</span></div></header>
+
+<section class="hero"><div class="w">
+  <div>
+    <h1>Hudební AI, která <em>zpívá česky</em></h1>
+    <p class="lead">Popíšeš píseň, M.U.S.E. ji složí, napíše text a nazpívá. Hotovou píseň předělá do jiného stylu – z popu EDM, z rocku jazz. Zdarma a jen na tvém počítači.</p>
+    <div class="btns">
+      <button class="pri" id="go">⬇ Stáhnout M.U.S.E.</button>
+      <button class="sec" id="open">▶ Už ji mám – otevřít</button>
+    </div>
+    <div id="st" role="status"></div>
+    <div class="meta">Windows 10/11 · instalátor 160 kB, pak si stáhne asi 8 GB modelů · bez účtu, bez reklam</div>
+  </div>
+  <div class="eq" aria-hidden="true" id="eq"></div>
+</div></section>
+
+<section class="how"><div class="w">
+  <h2 id="howh">Jak to nainstalovat</h2>
+  <div class="steps" id="after">
+    <div><b>Spusť stažený soubor</b><p>Klikni na <strong>MUSE_instalace.cmd</strong> ve stažených souborech prohlížeče. Když se prohlížeč zeptá, zvol „Ponechat“.</p></div>
+    <div><b>Potvrď spuštění</b><p>Když Windows ukáže „Systém Windows ochránil váš počítač“, klikni na <strong>Další informace → Přesto spustit</strong>. Pak napiš <strong>A</strong> a Enter.</p></div>
+    <div><b>Počkej a tvoř</b><p>Instalace stáhne Python a AI modely (desítky minut podle internetu) a M.U.S.E. se sama otevře. Příště stačí ikona na ploše nebo tlačítko „otevřít“ tady.</p></div>
+  </div>
+</div></section>
+
+<section class="feat"><div class="w">
+  <h2>Co umí</h2>
+  <div class="grid">
+    <div><h3>Píseň z popisu</h3><p>Styl, nálada, o čem má být – složí hudbu, napíše český text a nazpívá ho. Vždy dvě varianty.</p></div>
+    <div><h3>AI zpěvák</h3><p>Celá píseň se skutečným zpěvem (ACE-Step 1.5) – česky i anglicky, mužský, ženský i sborový hlas.</p></div>
+    <div><h3>Předělat styl · remix</h3><p>Nahraj MP3 nebo vezmi píseň z knihovny: zachová melodii a text, změní styl – EDM, rock, jazz, lo-fi…</p></div>
+    <div><h3>Laboratoř</h3><p>Přes 100 nástrojů, looper jako pedál, editor smyček a vlastní zvuky.</p></div>
+    <div><h3>K vydání</h3><p>MP3 320 kbps, WAV, MIDI, obal a hlasitost připravená pro streamovací služby.</p></div>
+    <div><h3>Soukromě</h3><p>Všechno běží u tebe, nic se neposílá na internet. Bez účtu a zdarma.</p></div>
+  </div>
+  <div class="req">
+    <div><b>Windows 10/11</b><span>64bitové</span></div>
+    <div><b>8 GB RAM</b><span>doporučeno 16 GB</span></div>
+    <div><b>12 GB místa</b><span>na disku C:</span></div>
+    <div><b>Grafika NVIDIA</b><span>nepovinná – s ní je AI zpěvák mnohem rychlejší</span></div>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  M.U.S.E. stahuje při instalaci: ACE-Step 1.5 (licence MIT), Qwen3-Embedding-0.6B (Apache-2.0), Piper TTS a český hlas „jirka“ (MIT, data CC0), Python a PyTorch. Odinstalace: soubor <code>odinstalovat.cmd</code> ve složce <code>%LOCALAPPDATA%\MUSE</code>.
+</div></footer>
+
+<script>
+{
+  const INST = 'MUSE_instalace.cmd';
+  const st = document.getElementById('st');
+  const say = t => { st.textContent = t; };
+  const mem = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+
+  const eq = document.getElementById('eq');
+  eq.innerHTML = Array.from({ length: 18 }, (_, i) => `<i style="height:${30 + Math.round(70 * Math.abs(Math.sin(i * 1.7)))}%;animation-delay:${(i % 6) * -0.27}s"></i>`).join('');
+
+  function download() {
+    const a = document.createElement('a'); a.href = INST; a.download = INST; document.body.appendChild(a); a.click(); a.remove();
+    mem('muse_have', '1');
+    say('Stahuje se ' + INST + ' – spusť ho podle kroků níže.');
+    document.getElementById('howh').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function openApp(fallback) {
+    let left = false; const mark = () => { left = true; };
+    window.addEventListener('blur', mark, { once: true });
+    document.addEventListener('visibilitychange', mark, { once: true });
+    say('Otevírám M.U.S.E.…');
+    location.href = 'muse://open';
+    setTimeout(() => {
+      window.removeEventListener('blur', mark);
+      if (left) { mem('muse_have', '1'); say('M.U.S.E. se otevírá. Když se prohlížeč zeptá, povol otevření (a zaškrtni „vždy povolit“).'); }
+      else if (fallback) download();
+      else say('Aplikace se neotevřela – asi ještě není nainstalovaná. Klikni na „Stáhnout M.U.S.E.“.');
+    }, 1800);
+  }
+
+  document.getElementById('go').onclick = download;
+  document.getElementById('open').onclick = () => openApp(false);
+
+  // kdo už M.U.S.E. má, toho rovnou pošleme do aplikace
+  if (mem('muse_have') === '1') {
+    const g = document.getElementById('go'), o = document.getElementById('open');
+    g.className = 'sec'; g.textContent = '⬇ Stáhnout znovu';
+    o.className = 'pri'; o.textContent = '▶ Otevřít M.U.S.E.';
+    o.parentNode.insertBefore(o, g);
+    openApp(false);
+  }
+}
+</script>
+</body>
+</html>
